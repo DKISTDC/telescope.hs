@@ -140,7 +140,7 @@ basicSpec = do
     out <- encodeM (Object [])
     (l1 : l2 : l3 : l4 : doc1 : _) <- pure $ BC.lines out
     l1 `shouldBe` "#ASDF 1.0.0"
-    l2 `shouldBe` "#ASDF_STANDARD 1.5.0"
+    l2 `shouldBe` "#ASDF_STANDARD 1.6.0"
     l3 `shouldBe` "%YAML 1.1"
     l4 `shouldBe` "%TAG ! tag:stsci.edu:asdf/"
     BS.take 4 doc1 `shouldBe` "--- "

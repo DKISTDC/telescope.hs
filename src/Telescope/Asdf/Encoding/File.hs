@@ -129,7 +129,7 @@ encodeTree tr =
   Encoded $ BS.intercalate "\n" (headers <> formatDoc tr) <> "\n" -- has a trailing newline
  where
   formatDoc doc = ["--- " <> doc, "..."]
-  headers = ["#ASDF 1.0.0", "#ASDF_STANDARD 1.5.0", "%YAML 1.1", tagDirective]
+  headers = ["#ASDF 1.0.0", "#ASDF_STANDARD 1.6.0", "%YAML 1.1", tagDirective]
   tagDirective = "%TAG ! tag:stsci.edu:asdf/"
 
 
