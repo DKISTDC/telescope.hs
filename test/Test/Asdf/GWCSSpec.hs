@@ -1,6 +1,7 @@
 module Test.Asdf.GWCSSpec where
 
 import Data.ByteString.Char8 qualified as C8
+import Data.List qualified as L
 import Data.List.NonEmpty qualified as NE
 import GHC.Generics (Generic)
 import Skeletest
@@ -11,7 +12,6 @@ import Telescope.Asdf.Encoding (decodeM)
 import Telescope.Asdf.GWCS
 import Telescope.Asdf.Node
 import Telescope.Data.Parser
-import Data.List qualified as L
 import Telescope.Data.WCS
 import Test.Asdf.ClassSpec (expectObject)
 import Test.Asdf.DecodeSpec (parseIO)
@@ -117,7 +117,7 @@ toAsdfSpec = do
       let basic = Transformation ["a"] ["b"] (Direct $ Node "!basic" Nothing (Object []))
       let t = Transformation ["one"] ["x"] (Compose basic basic)
       let Node sch _ val = toNode t
-      sch `shouldBe` "!transform/compose-1.2.0"
+      sch `shouldBe` "!transform/compose-1.4.0"
 
       o <- expectObject val
       lookup "inputs" o `shouldBe` Just (fromValue $ Array [fromValue $ String "one"])

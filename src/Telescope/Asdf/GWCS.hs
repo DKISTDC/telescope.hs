@@ -18,6 +18,7 @@ import Effectful
 import GHC.Generics
 import Telescope.Asdf
 import Telescope.Asdf.Core
+import Telescope.Asdf.Node
 import Telescope.Data.Parser
 import Telescope.Data.WCS (WCSAxis (..))
 import Text.Casing (quietSnake)
@@ -155,8 +156,8 @@ data Forward
 
 
 instance ToAsdf Forward where
-  schema (Compose _ _) = "!transform/compose-1.2.0"
-  schema (Concat _ _) = "!transform/concatenate-1.2.0"
+  schema (Compose _ _) = "!transform/compose-1.4.0"
+  schema (Concat _ _) = "!transform/concatenate-1.4.0"
   schema (Direct node) = node.schema
 
 
@@ -167,11 +168,11 @@ instance ToAsdf Forward where
 
 
 instance FromAsdf Forward where
-  parseNode (Node sch _ val) = do
-    case sch of
-      "!transform/compose-1.2.0" -> parseCompose val
-      "!transform/concatenate-1.2.0" -> parseConcat val
-      _ -> parseDirect sch val
+  parseNode (Node (SchemaTag Nothing) _ val) = parseDirect (SchemaTag Nothing) val
+  parseNode (Node (SchemaTag (Just sch)) _ val)
+    | "!transform/compose" `T.isPrefixOf` sch = parseCompose val
+    | "!transform/concatenate" `T.isPrefixOf` sch = parseConcat val
+    | otherwise = parseDirect (SchemaTag (Just sch)) val
 
 
   parseValue v =
@@ -509,7 +510,7 @@ instance ToAsdf HelioObserver where
   --       frame_attributes:
   --         obstime: !time/time-1.1.0 2022-06-03T17:52:20.031
   --         rsun: !unit/quantity-1.1.0 {unit: !unit/unit-1.0.0 km, value: 695700.0}
-  schema _ = "tag:sunpy.org:sunpy/coordinates/frames/heliographic_stonyhurst-1.1.0"
+  schema _ = "tag:sunpy.org:sunpy/coordinates/frames/heliographic_stonyhurst-1.2.0"
   toValue obs =
     Object
       [ ("data", toNode obs.coordinates)
@@ -547,7 +548,7 @@ instance (ToAsdf dims) => ToAsdf (CartesianRepresentation dims) where
   --     y: !unit/quantity-1.1.0 {unit: !unit/unit-1.0.0 m, value: 5050819.209579468}
   --     z: !unit/quantity-1.1.0 {unit: !unit/unit-1.0.0 m, value: -968701275.8656464}
   --   type: CartesianRepresentation
-  schema _ = "tag:astropy.org:astropy/coordinates/representation-1.0.0"
+  schema _ = "tag:astropy.org:astropy/coordinates/representation-1.2.0"
   toValue (CartesianRepresentation dims) =
     Object [("components", toNode dims), ("type", "CartesianRepresentation")]
 instance (FromAsdf dims) => FromAsdf (CartesianRepresentation dims) where

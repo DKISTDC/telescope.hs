@@ -29,6 +29,7 @@ specChecksum = do
 
     it "should be equal with trailing zeros" $ do
       checksum (BS.pack [1, 2, 3, 4, 5]) `shouldBe` checksum (BS.pack [1, 2, 3, 4, 5, 0, 0, 0, 0, 0])
+      checksum (BS.pack [2, 3, 4, 5, 6]) `shouldBe` checksum (BS.pack [2, 3, 4, 5, 6, 0, 0, 0, 0, 0])
 
     it "should not be equal with trailing spaces" $ do
       checksum "12345" `shouldNotBe` checksum "12345     "

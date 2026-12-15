@@ -116,7 +116,7 @@ data Quantity = Quantity
 
 
 instance ToAsdf Quantity where
-  schema _ = "!unit/quantity-1.1.0"
+  schema _ = "!unit/quantity-1.3.0"
 instance FromAsdf Quantity
 
 

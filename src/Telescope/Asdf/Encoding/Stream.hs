@@ -127,7 +127,7 @@ yieldNode node@(Node st anc val) = do
   yieldNDArray :: NDArrayData -> ConduitT a Event (Eff es) ()
   yieldNDArray nd = do
     src <- lift $ addBlock nd.bytes
-    yield $ EventMappingStart (UriTag "!core/ndarray-1.0.0") FlowMapping anchor
+    yield $ EventMappingStart (UriTag "!core/ndarray-1.1.0") FlowMapping anchor
     yieldMapping ("source", toNode src)
     yieldMapping ("datatype", toNode nd.datatype)
     yieldMapping ("shape", toNode nd.shape)

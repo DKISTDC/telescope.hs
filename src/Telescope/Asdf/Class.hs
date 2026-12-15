@@ -407,7 +407,7 @@ instance ToAsdf BlockSource where
 
 
 instance ToAsdf UTCTime where
-  schema _ = "!time/time-1.1.0"
+  schema _ = "!time/time-1.4.0"
   toValue t = String $ pack $ iso8601Show t
 instance FromAsdf UTCTime where
   parseValue v = do
@@ -417,7 +417,7 @@ instance FromAsdf UTCTime where
       Left e -> parseFail e
       Right a -> pure a
 instance ToAsdf LocalTime where
-  schema _ = "!time/time-1.1.0"
+  schema _ = "!time/time-1.4.0"
   toValue t = String $ pack $ iso8601Show t
 instance FromAsdf LocalTime where
   parseValue v = do
