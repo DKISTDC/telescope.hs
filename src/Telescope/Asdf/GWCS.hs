@@ -461,7 +461,7 @@ data HelioprojectiveFrame = HelioprojectiveFrame
   , observation :: HelioObservation
   }
 instance ToAsdf HelioprojectiveFrame where
-  schema _ = "tag:sunpy.org:sunpy/coordinates/frames/helioprojective-1.0.0"
+  schema _ = "tag:sunpy.org:sunpy/coordinates/frames/helioprojective-1.1.0"
   toValue frame =
     Object
       [("frame_attributes", fromValue attributes)]
