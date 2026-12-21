@@ -5,7 +5,7 @@ cabal-version: 1.12
 -- see: https://github.com/sol/hpack
 
 name:               telescope
-version:            0.4.1
+version:            0.5.0
 synopsis:           Astronomical Observations (FITS, ASDF, WCS, etc)
 description:        Work with astronomical observations from modern telescopes
 license:            BSD3
@@ -71,7 +71,7 @@ library
         libyaml >=0.1.4 && <0.2,
         massiv ==1.0.*,
         massiv-io ==1.0.*,
-        megaparsec ==9.6.*,
+        megaparsec ==9.8.3,
         resourcet-effectful >=1.0.1 && <1.1,
         scientific ==0.3.*,
         text >=2.0 && <3,
@@ -150,7 +150,7 @@ test-suite test
         libyaml >=0.1.4 && <0.2,
         massiv ==1.0.*,
         massiv-io ==1.0.*,
-        megaparsec ==9.6.*,
+        megaparsec ==9.8.3,
         resourcet-effectful >=1.0.1 && <1.1,
         scientific ==0.3.*,
         skeletest,

@@ -1,5 +1,5 @@
 name:                telescope
-version:             0.4.1
+version:             0.5.0
 synopsis:            Astronomical Observations (FITS, ASDF, WCS, etc)
 description:         Work with astronomical observations from modern telescopes
 homepage:            https://github.com/dkistdc/telescope.hs
@@ -41,7 +41,7 @@ dependencies:
   - exceptions >= 0.10 && <0.11
   - massiv >= 1.0 && < 1.1
   - massiv-io >= 1.0 && < 1.1
-  - megaparsec >= 9.6 && <9.7
+  - megaparsec >= 9.6 && <10
   - text >= 2.0 && <3
   - effectful >= 2.3 && <3
   - time >= 1.12 && < 2
